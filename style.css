@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #3d3434;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* تم استبدال height بـ min-height لمنع المشاكل في الهواتف */
+    overflow-x: hidden; /* لمنع ظهور شريط تمرير عرضي */
+    position: relative;
+    padding: 10px;
+}
+
+.hearts-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 105, 180, 0.15);
+    animation: floatUp 8s linear infinite;
+    bottom: -50px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+}
+
+.card-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 950px; /* يمتد لـ 950px كحد أقصى على الكمبيوتر */
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.scene.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.image-box {
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    background-color: #ffb7ce;
+}
+
+.image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.text-box {
+    background-color: #1e1a1a;
+    color: #ffffff;
+    border: 2px solid #ff79a5;
+    border-radius: 15px;
+    padding: 12px 25px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    max-width: 90%;
+}
+
+.buttons-box { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.btn {
+    background-color: #ff477e;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn:hover { transform: scale(1.05); }
+
+.heart-btn { font-size: 50px; background: none; border: none; cursor: pointer; animation: pulse 1s infinite alternate; }
+
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+/* تنسيقات المربع للرسالة الطويلة المتجاوبة مع الهاتف والكمبيوتر */
+.lek-wahdak-container {
+    background-color: #1e1a1a;
+    border: 1px solid #ff477e;
+    border-radius: 15px;
+    padding: 8px 20px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.lek-wahdak-title { color: #ffffff; font-weight: bold; }
+
+.poem-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.poem-box {
+    background-color: #ff477e;
+    color: #ffffff;
+    border-radius: 25px;
+    padding: 20px;
+    width: 100%; /* يأخذ العرض الكامل المتاح في الشاشة دون الخروج عنها */
+    max-width: 950px; /* على الكمبيوتر يثبت عند عرض 950px لجعل السطر طويلاً كالفيديو */
+    min-height: 250px;
+    max-height: 380px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: right;
+    line-height: 1.8;
+    font-size: 17px;
+    word-wrap: break-word; /* لضمان التفاف الكلام فوراً عند حافة شاشة الهاتف */
+}
+
+/* تعديل حاوية زر اموت عليكِ ليتناسب مع التفاف الشاشات الصغيرة */
+.side-btn-container {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    justify-content: flex-end; 
+    margin-top: 15px;
+    padding-left: 5px;
+}
+
+.side-love-btn {
+    background-color: #211c1d;
+    border: 2px solid #ff79a5;
+}
+
+/* مشغل الموسيقى */
+.music-player {
+    background: linear-gradient(145deg, #2d2226, #1f181a);
+    border: 2px solid #ff477e;
+    border-radius: 30px;
+    width: 300px;
+    max-width: 100%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.music-img-box {
+    width: 150px; height: 150px; border-radius: 20px; overflow: hidden; border: 3px solid #ff477e; position: relative;
+}
+
+.music-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.player-hearts { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
+
+.mini-heart { position: absolute; color: #ff477e; font-size: 16px; animation: floatUpMini 2s ease-out infinite; bottom: 0; }
+
+@keyframes floatUpMini { 0% { transform: translateY(0) scale(0.5); opacity: 1; } 100% { transform: translateY(-100px) scale(1.2); opacity: 0; } }
+
+.progress-container { display: flex; align-items: center; width: 100%; margin-top: 20px; gap: 10px; font-size: 12px; color: #a0a0a0; }
+
+.progress-bar { flex-grow: 1; height: 6px; background-color: #443339; border-radius: 3px; overflow: hidden; cursor: pointer; }
+
+.progress-fill { width: 0%; height: 100%; background-color: #ff477e; }
+
+.player-controls { display: flex; gap: 25px; margin-top: 20px; }
+
+.play-btn { background-color: #ff477e; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; border: none; cursor: pointer; }
+
+.control-btn { background: none; border: none; color: white; font-size: 20px; cursor: pointer; }
+
+.restart-btn { margin-top: 20px; background-color: #332226; border: 1px solid #ff477e; }

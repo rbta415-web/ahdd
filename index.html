@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع عهد اللطيف</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="card-container">
+        
+        <div id="story-scene" class="scene active">
+            <div class="image-box">
+                <img id="kitty-img" src="kitty1.jpg" alt="Hello Kitty">
+            </div>
+            <div class="text-box">
+                <p id="story-text">هلو عهد</p>
+            </div>
+            <div class="buttons-box" id="btn-container">
+                <button class="btn" onclick="nextStep(1)">هلو</button>
+            </div>
+        </div>
+
+        <div id="poem-scene" class="scene">
+            <div class="lek-wahdak-container">
+                <span class="lek-wahdak-title">لكِ وحدكِ حبيبتي عهد</span>
+            </div>
+            <div class="poem-card-wrapper">
+                <div class="poem-box">
+                    <p id="typing-text"></p> 
+                </div>
+                <div class="side-btn-container">
+                    <button id="love-btn" class="btn side-love-btn" style="display: none;" onclick="goToMusicScene()">اموت عليكِ 💖</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="music-scene" class="scene">
+            <div class="music-player">
+                <span class="music-title">أغنيتنا المفضلة 🎵</span>
+                <div class="music-img-box">
+                    <img src="music_kitty.jpg" alt="Music Kitty">
+                    <div class="player-hearts" id="playerHearts"></div>
+                </div>
+                
+                <div class="progress-container">
+                    <span id="current-time">0:00</span>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <div class="player-controls">
+                    <button class="control-btn" onclick="backAudio()">&#171;</button>
+                    <button class="control-btn play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+                    <button class="control-btn" onclick="forwardAudio()">&#187;</button>
+                </div>
+            </div>
+            <button class="btn restart-btn" onclick="restartStory()">العودة للبداية ❤️</button>
+        </div>
+
+    </div>
+
+    <audio id="bg-music" src="song.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
